@@ -277,15 +277,6 @@ const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
 let lbList=[],lbIdx=0;
 function openLb(list,i){lbList=list;lbIdx=i;lbi.src=list[i];lb.classList.add('open')}
 function step(d){if(lbList.length<2)return;lbIdx=(lbIdx+d+lbList.length)%lbList.length;lbi.src=lbList[lbIdx]}
-document.querySelectorAll('.ph[data-room]').forEach(ph=>{
- const photos=roomPhotos[+ph.dataset.room];
- const main=document.createElement('img');main.className='mainph';main.src=photos[0];main.alt='Foto principal del cuarto';
- main.addEventListener('click',()=>openLb(photos,0));ph.appendChild(main);
- const th=document.createElement('div');th.className='thumbs';
- photos.forEach((src,i)=>{const im=document.createElement('img');im.src=src;im.loading='lazy';im.alt='Foto del cuarto';
-  im.addEventListener('click',()=>openLb(photos,i));th.appendChild(im)});
- ph.appendChild(th);
-});
 document.querySelectorAll('.mosaic img').forEach(im=>im.addEventListener('click',()=>openLb([im.getAttribute('src')],0)));
 document.getElementById('lbclose').addEventListener('click',e=>{e.stopPropagation();lb.classList.remove('open')});
 document.getElementById('lbprev').addEventListener('click',e=>{e.stopPropagation();step(-1)});

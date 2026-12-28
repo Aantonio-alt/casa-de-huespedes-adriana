@@ -179,4 +179,27 @@ lb.addEventListener('touchend',e=>{if(tx===null||lbList.length<2)return;const dx
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('open')||lbList.length<2)return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){lbIdx=(lbIdx+(e.key==='ArrowRight'?1:-1)+lbList.length)%lbList.length;lbi.src=lbList[lbIdx];}});
 </script>
+<style>
+.carwrap{position:relative}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:38px;height:38px;border-radius:50%;border:0;background:rgba(42,33,24,.55);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.arrow.prev{left:10px}.arrow.next{right:10px}
+.lb .arrow{width:46px;height:46px;font-size:26px;background:rgba(255,255,255,.18)}
+.lb .close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:24px;cursor:pointer;z-index:6}
+</style>
+<script>
+// flechas en cada carrusel
+document.querySelectorAll('.car').forEach(car=>{
+  const wrap=document.createElement('div');wrap.className='carwrap';
+  car.parentNode.insertBefore(wrap,car);wrap.appendChild(car);
+  const mk=(cls,txt,dir)=>{const b=document.createElement('button');b.className='arrow '+cls;b.textContent=txt;b.setAttribute('aria-label',dir<0?'Foto anterior':'Foto siguiente');
+    b.addEventListener('click',e=>{e.stopPropagation();car.scrollBy({left:dir*car.clientWidth,behavior:'smooth'})});wrap.appendChild(b)};
+  mk('prev','‹',-1);mk('next','›',1);
+});
+// X y flechas en la foto ampliada
+const closeBtn=document.createElement('button');closeBtn.className='close';closeBtn.textContent='✕';closeBtn.setAttribute('aria-label','Cerrar');
+closeBtn.addEventListener('click',e=>{e.stopPropagation();lb.classList.remove('open')});lb.appendChild(closeBtn);
+const mkLb=(cls,txt,dir)=>{const b=document.createElement('button');b.className='arrow '+cls;b.textContent=txt;b.setAttribute('aria-label',dir<0?'Foto anterior':'Foto siguiente');
+  b.addEventListener('click',e=>{e.stopPropagation();if(lbList.length<2)return;lbIdx=(lbIdx+dir+lbList.length)%lbList.length;lbi.src=lbList[lbIdx]});lb.appendChild(b)};
+mkLb('prev','‹',-1);mkLb('next','›',1);
+</script>
 </body></html>

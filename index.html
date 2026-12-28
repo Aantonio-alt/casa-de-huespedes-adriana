@@ -38,6 +38,22 @@ input,select{width:100%;margin-top:6px;padding:13px 14px;border-radius:12px;bord
 .fixed{position:fixed;right:18px;bottom:18px;z-index:30;background:#25d366;color:#fff;padding:15px 24px;border-radius:999px;text-decoration:none;font-weight:800;box-shadow:0 12px 32px #0004}
 footer{background:#2a2118;color:#c9b294;text-align:center;padding:44px 20px 110px}footer b{color:#fff;font-family:Georgia,serif;letter-spacing:.14em}
 a{color:#b35c1e}
+.trust{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:-28px auto 0;position:relative;z-index:5;max-width:900px;padding:0 16px}
+.trust span{background:#fff;border:1px solid #e8dcc9;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;box-shadow:0 8px 24px #0001}
+.room{background:#fff;border:1px solid #e8dcc9;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.room img{width:100%;height:220px;object-fit:cover}
+.room .body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.room h3{font-family:Georgia,serif;font-weight:400;font-size:25px;margin:0}
+.room .meta{color:#7d6a55;font-size:14px;margin:0}
+.room .price{font-size:26px;font-weight:800;margin:auto 0 0}.room .price small{font-size:14px;color:#7d6a55;font-weight:600}
+.room .btn{text-align:center;margin:8px 0 0}
+.faq details{background:#fff;border:1px solid #e8dcc9;border-radius:16px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:700;cursor:pointer}.faq p{color:#5f4f3d;margin:10px 0 0}
+.total{font-size:18px;font-weight:700;color:#fff;margin:4px 0 16px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #e8dcc9;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
+.bar b{font-size:18px}.bar small{display:block;color:#7d6a55}
+.bar a{background:#25d366;color:#fff;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:800}
+@media(max-width:720px){.bar{display:flex}.fixed{display:none}footer{padding-bottom:130px}}
 </style></head><body>
 <div class="announce">Hospedaje familiar · Estación Catorce · Cerca de Real de Catorce</div>
 <nav><a class="brand" href="#"><small>Casa de Huéspedes</small><b>ADRIANA</b></a>
@@ -48,6 +64,7 @@ a{color:#b35c1e}
 <p class="lead">Recámara grande para 3 personas con baño privado y agua caliente, $950 la noche. Cuartos más pequeños, $750 la noche. En el centro de Estación Catorce.</p>
 <a class="btn" href="#cotizar">Cotizar mi estancia</a><a class="btn alt" href="#visitanos">Cómo llegar</a>
 </header>
+<div class="trust"><span>★ 4.83 en Airbnb · 6 evaluaciones</span><span>Respuesta en menos de 1 hora</span><span>En el centro de Estación Catorce</span><span>Estacionamiento gratuito en la calle</span></div>
 <main>
 <section id="cuartos"><h2>Cuartos</h2><p class="sub">Pregunta disponibilidad y precio por noche según tus fechas y número de huéspedes.</p>
 <div class="grid">
@@ -60,6 +77,12 @@ a{color:#b35c1e}
 <div class="card"><h3>Estancias largas</h3><p>Disponible para quedarte varias noches o por trabajo en la zona.</p></div>
 </div>
 <p class="sub" style="margin-top:24px">También estamos en <a href="https://www.airbnb.mx/rooms/871694046185992744" target="_blank" rel="noopener">Airbnb</a>, con 4.83 de calificación en 6 evaluaciones. Por WhatsApp te cotizamos directo.</p></section>
+<section><h2>Elige tu cuarto</h2><p class="sub">Precios por noche, reserva directa por WhatsApp sin comisión de plataforma.</p>
+<div class="grid">
+<div class="room"><img src="fotos/hab1-cama.svg" alt="Habitación 1" loading="lazy"><div class="body"><h3>Habitación 1 · #5</h3><p class="meta">Cama matrimonial · sofá · mesa de trabajo · ventilador · baño privado</p><p class="price">$750 <small>/ noche</small></p><a class="btn" href="https://wa.me/524881055822?text=Hola%2C%20quiero%20cotizar%20la%20Habitaci%C3%B3n%201%20(%235)%20de%20%24750%20la%20noche" target="_blank" rel="noopener">Cotizar esta</a></div></div>
+<div class="room"><img src="fotos/hab2-camas.svg" alt="Habitación 2" loading="lazy"><div class="body"><h3>Habitación 2 · #7</h3><p class="meta">Dos camas · hasta 3 personas · tocador con espejo · baño privado</p><p class="price">$850 <small>/ noche</small></p><a class="btn" href="https://wa.me/524881055822?text=Hola%2C%20quiero%20cotizar%20la%20Habitaci%C3%B3n%202%20(%237)%20de%20%24850%20la%20noche" target="_blank" rel="noopener">Cotizar esta</a></div></div>
+<div class="room"><img src="fotos/recamara.svg" alt="Recámara grande" loading="lazy"><div class="body"><h3>Recámara grande · #9</h3><p class="meta">Dos camas · hasta 3 personas · baño privado · la de Airbnb</p><p class="price">$950 <small>/ noche</small></p><a class="btn" href="https://wa.me/524881055822?text=Hola%2C%20quiero%20cotizar%20la%20rec%C3%A1mara%20grande%20(%239)%20de%20%24950%20la%20noche" target="_blank" rel="noopener">Cotizar esta</a></div></div>
+</div></section>
 <section><h2>Fotos</h2><p class="sub">La recámara tal como es: amplia, ventilada y con baño privado.</p>
 <div class="grid">
 <img src="fotos/recamara.svg" alt="Recámara amplia con dos camas en Casa de Huéspedes Adriana" style="width:100%;height:300px;object-fit:cover;border-radius:20px" loading="lazy">
@@ -80,13 +103,22 @@ a{color:#b35c1e}
 <img src="fotos/hab2-camas.svg" alt="Las dos camas de la Habitación 2" style="width:100%;height:300px;object-fit:cover;border-radius:20px" loading="lazy">
 <img src="fotos/hab2-bano.svg" alt="Baño privado de la Habitación 2" style="width:100%;height:300px;object-fit:cover;border-radius:20px" loading="lazy">
 </div></section>
+<section class="faq"><h2>Preguntas frecuentes</h2><p class="sub">Lo que más preguntan antes de reservar.</p>
+<details><summary>¿Cómo reservo?</summary><p>Por WhatsApp: eliges fechas y cuarto aquí abajo y te confirmamos disponibilidad en el mismo chat. Sin comisión de plataforma.</p></details>
+<details><summary>¿Hay cocina?</summary><p>Sí, cocineta común con estufa de gas, horno, minirrefrigerador y mesa para 4 personas.</p></details>
+<details><summary>¿Dónde dejo el carro?</summary><p>Estacionamiento gratuito en la calle, y puedes dejar tu equipaje.</p></details>
+<details><summary>¿Puedo quedarme varias noches o por mes?</summary><p>Sí, recibimos estancias largas y por trabajo en la zona. Pregunta el precio por mes por WhatsApp.</p></details>
+<details><summary>¿A qué hora es la entrada y la salida?</summary><p>Te lo confirmamos al reservar según tu hora de llegada; escríbenos y lo ajustamos.</p></details>
+</section>
 <section id="cotizar"><div class="quote">
 <h2>Cotiza por WhatsApp</h2><p>Elige tus fechas y cuántos vienen; te abrimos WhatsApp con el mensaje listo.</p>
 <div class="fields">
 <label>Llegada<input type="date" id="llegada"></label>
 <label>Salida<input type="date" id="salida"></label>
+<label>Cuarto<select id="cuarto"><option value="750">Habitación 1 · #5 · $750</option><option value="850">Habitación 2 · #7 · $850</option><option value="950">Recámara grande · #9 · $950</option></select></label>
 <label>Huéspedes<select id="huespedes"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6 o más</option></select></label>
 </div>
+<p class="total" id="total"></p>
 <a class="btn" id="enviar" href="https://wa.me/524881055822?text=Hola%2C%20quiero%20cotizar%20una%20estancia" target="_blank" rel="noopener">Enviar por WhatsApp</a>
 </div></section>
 <section id="visitanos"><h2>Ubicación</h2><p class="sub">En el centro de Estación Catorce.</p>
@@ -100,13 +132,19 @@ a{color:#b35c1e}
 </div></section>
 </main>
 <footer><p><b>ADRIANA</b></p><p>Casa de Huéspedes Adriana · 5 de Mayo #2, Estación Catorce, S.L.P.</p></footer>
+<div class="bar"><div><b>Desde $750</b><small>la noche · reserva directa</small></div><a href="#cotizar">Cotizar</a></div>
 <a class="fixed" href="https://wa.me/524881055822?text=Hola%2C%20quiero%20cotizar%20una%20estancia" target="_blank" rel="noopener">WhatsApp</a>
 <script>
-const f=()=>{const l=document.getElementById('llegada').value,s=document.getElementById('salida').value,h=document.getElementById('huespedes').value;
-let t='Hola, quiero cotizar una estancia en Casa de Huéspedes Adriana.';
+const f=()=>{const l=document.getElementById('llegada').value,s=document.getElementById('salida').value,h=document.getElementById('huespedes').value,c=document.getElementById('cuarto');
+const precio=+c.value,nombre=c.options[c.selectedIndex].text.split('· $')[0].trim();
+let noches=0; if(l&&s){noches=Math.round((new Date(s)-new Date(l))/864e5);}
+const tot=document.getElementById('total');
+tot.textContent=noches>0?noches+(noches===1?' noche':' noches')+' × $'+precio+' = $'+(noches*precio).toLocaleString('es-MX')+' estimado':'Elige llegada y salida para ver el total estimado.';
+let t='Hola, quiero cotizar '+nombre+' en Casa de Huéspedes Adriana.';
 if(l)t+=' Llegada: '+l+'.'; if(s)t+=' Salida: '+s+'.'; t+=' Huéspedes: '+h+'.';
+if(noches>0)t+=' Son '+noches+' noches, total estimado $'+(noches*precio)+'.';
 document.getElementById('enviar').href='https://wa.me/524881055822?text='+encodeURIComponent(t);};
-['llegada','salida','huespedes'].forEach(id=>document.getElementById(id).addEventListener('change',f));f();
+['llegada','salida','huespedes','cuarto'].forEach(id=>document.getElementById(id).addEventListener('change',f));f();
 </script>
 <style>img{cursor:zoom-in}.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}.lb.open{display:flex}.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;cursor:zoom-out}</style>
 <div class="lb" id="lb"><img alt="Foto ampliada"></div>

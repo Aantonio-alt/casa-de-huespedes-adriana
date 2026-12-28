@@ -67,10 +67,10 @@ details p{color:#5c6650;margin:10px 0 0}
 footer{padding:26px 22px 110px;text-align:center;color:#5c6650;font-size:14px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;justify-content:space-between;align-items:center;gap:14px;padding:12px 18px;background:rgba(250,245,236,.96);border-top:1px solid var(--linea)}
 .bar b{font-family:Fraunces,serif;font-size:20px}.bar small{display:block;color:#5c6650}
-.lb{position:fixed;inset:0;z-index:100;background:rgba(12,16,10,.94);display:none;align-items:center;justify-content:center}
+.lb{position:fixed;inset:0;z-index:999;background:rgba(12,16,10,.94);display:none;align-items:center;justify-content:center}
 .lb.open{display:flex}.lb img{max-width:96vw;max-height:92svh;border-radius:14px}
 .lb .arrow{width:48px;height:48px;background:rgba(255,255,255,.16)}
-.lb .close{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer}
+.lb .close{position:absolute;top:18px;right:18px;width:54px;height:54px;z-index:1000;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer}
 @media(max-width:760px){.room{grid-template-columns:1fr;gap:20px}.room:nth-child(even) .ph{order:0}.car img{height:340px}.room{min-height:0}
 .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.bar{display:flex}section{padding-top:54px}.quote{padding:28px 22px}}
 .resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
@@ -230,7 +230,7 @@ document.querySelectorAll('.mosaic img').forEach(im=>im.addEventListener('click'
 document.getElementById('lbclose').addEventListener('click',e=>{e.stopPropagation();lb.classList.remove('open')});
 document.getElementById('lbprev').addEventListener('click',e=>{e.stopPropagation();step(-1)});
 document.getElementById('lbnext').addEventListener('click',e=>{e.stopPropagation();step(1)});
-lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbi)lb.classList.remove('open')});
 let tx=null;
 lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 lb.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;

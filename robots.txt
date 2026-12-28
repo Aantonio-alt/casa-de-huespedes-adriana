@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aantonio-alt.github.io/casa-de-huespedes-adriana/sitemap.xml

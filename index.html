@@ -120,6 +120,16 @@ footer{padding:26px 22px 110px;text-align:center;color:#7a5a36;font-size:14px}
 .chips span{border:1.5px solid #b35c1e;color:#b35c1e;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
 #cuartos .room:nth-of-type(even) .chips span{border-color:#e8a56b;color:#e8a56b}
 @media(max-width:760px){#cuartos .room h3{white-space:normal}}
+html,body{overflow-x:hidden}
+#cuartos .room{width:auto;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+#cuartos .ph{display:flex;flex-direction:column;gap:10px;height:auto}
+#cuartos .mainph{width:100%;height:52svh;object-fit:cover;border-radius:26px;cursor:zoom-in;display:block}
+#cuartos .thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+#cuartos .thumbs img{width:100%;height:74px;object-fit:cover;border-radius:12px;cursor:zoom-in;display:block}
+#cuartos .arrow,#cuartos .dots{display:none}
+.topbtn{position:fixed;right:18px;bottom:84px;z-index:60;width:52px;height:52px;border-radius:50%;border:0;background:#2e1b0f;color:#faf5ec;font-size:24px;cursor:pointer;box-shadow:0 10px 24px rgba(46,27,15,.35)}
+@media(min-width:761px){.topbtn{bottom:22px}}
+@media(max-width:760px){#cuartos .mainph{height:38svh}#cuartos .thumbs img{height:54px}}
 </style></head><body>
 <header><div class="brand"><small>Casa de Huéspedes</small>Adriana</div>
 <a class="btn btn-line" style="min-height:44px;padding:10px 20px" href="https://wa.me/5214881055822?text=Hola%2C%20quiero%20cotizar%20una%20estancia%20en%20Casa%20de%20Hu%C3%A9spedes%20Adriana" target="_blank" rel="noopener">Reservar</a></header>
@@ -266,20 +276,14 @@ const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
 let lbList=[],lbIdx=0;
 function openLb(list,i){lbList=list;lbIdx=i;lbi.src=list[i];lb.classList.add('open')}
 function step(d){if(lbList.length<2)return;lbIdx=(lbIdx+d+lbList.length)%lbList.length;lbi.src=lbList[lbIdx]}
-document.querySelectorAll('.ph').forEach(ph=>{
+document.querySelectorAll('.ph[data-room]').forEach(ph=>{
  const photos=roomPhotos[+ph.dataset.room];
- const car=document.createElement('div');car.className='car';
+ const main=document.createElement('img');main.className='mainph';main.src=photos[0];main.alt='Foto principal del cuarto';
+ main.addEventListener('click',()=>openLb(photos,0));ph.appendChild(main);
+ const th=document.createElement('div');th.className='thumbs';
  photos.forEach((src,i)=>{const im=document.createElement('img');im.src=src;im.loading='lazy';im.alt='Foto del cuarto';
-  im.addEventListener('click',()=>openLb(photos,i));car.appendChild(im)});
- ph.appendChild(car);
- const dots=document.createElement('div');dots.className='dots';
- photos.forEach((_,i)=>{const d=document.createElement('i');if(!i)d.className='on';dots.appendChild(d)});
- ph.appendChild(dots);
- car.addEventListener('scroll',()=>{const i=Math.round(car.scrollLeft/car.clientWidth);
-  dots.querySelectorAll('i').forEach((d,j)=>d.className=j===i?'on':'')});
- [['prev','‹',-1],['next','›',1]].forEach(([c,t,d])=>{const b=document.createElement('button');
-  b.className='arrow '+c;b.textContent=t;b.setAttribute('aria-label',d<0?'Foto anterior':'Foto siguiente');
-  b.addEventListener('click',e=>{e.stopPropagation();car.scrollBy({left:d*car.clientWidth,behavior:'smooth'})});ph.appendChild(b)});
+  im.addEventListener('click',()=>openLb(photos,i));th.appendChild(im)});
+ ph.appendChild(th);
 });
 document.querySelectorAll('.mosaic img').forEach(im=>im.addEventListener('click',()=>openLb([im.getAttribute('src')],0)));
 document.getElementById('lbclose').addEventListener('click',e=>{e.stopPropagation();lb.classList.remove('open')});
@@ -305,4 +309,4 @@ function upd(){const price=+qroom.value;let msg='Hola, quiero cotizar la '+names
  else qt.textContent='$'+price.toLocaleString('es-MX')+' la noche · elige tus fechas';
  qs.href='https://wa.me/5214881055822?text='+encodeURIComponent(msg)}
 [qroom,qin,qout,qg].forEach(el=>el.addEventListener('change',upd));upd();
-</script></body></html>
+</script><button class="topbtn" aria-label="Subir arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button></body></html>

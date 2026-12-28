@@ -156,7 +156,7 @@ document.getElementById('enviar').href='https://wa.me/524881055822?text='+encode
 .dots i.on{background:#b35c1e}
 </style>
 <script>
-const roomPhotos=[['fotos/hab1-cama.svg','fotos/hab1-sala.svg','fotos/hab1-bano.svg','fotos/hab1-regadera.svg'],['fotos/hab2-entrada.svg','fotos/hab2-camas.svg','fotos/hab2-bano.svg'],['fotos/recamara.svg','fotos/camas.svg','fotos/amplia.svg','fotos/bano.svg']];
+const roomPhotos=[['fotos/hab1-cama.svg','fotos/hab1-esquina.svg','fotos/hab1-sala.svg','fotos/hab1-desde-cama.svg','fotos/hab1-mesa.svg','fotos/hab1-bano.svg','fotos/hab1-lavabo.svg','fotos/hab1-regadera.svg','fotos/hab1-cortina.svg'],['fotos/hab2-entrada.svg','fotos/hab2-camas.svg','fotos/hab2-puerta.svg','fotos/hab2-esquina.svg','fotos/hab2-individual.svg','fotos/hab2-bano.svg','fotos/hab2-regadera.svg','fotos/hab2-lavabo.svg'],['fotos/recamara.svg','fotos/camas.svg','fotos/amplia.svg','fotos/bano.svg']];
 let lbList=[],lbIdx=0;
 function openLb(list,idx){lbList=list;lbIdx=idx;lbi.src=list[idx];lb.classList.add('open')}
 document.querySelectorAll('.room').forEach((room,r)=>{
@@ -213,4 +213,5 @@ section .grid>img{height:380px!important;border-radius:24px!important}
 h2{font-size:clamp(34px,5vw,48px)}
 @media(max-width:720px){.room img{height:300px}section .grid>img{height:320px!important}.hero{padding:100px 20px 84px}}
 </style>
+<style>.room img{height:280px}section .grid>img{height:300px!important}@media(max-width:720px){.room img{height:250px}section .grid>img{height:260px!important}}</style>
 </body></html>

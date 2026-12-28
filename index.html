@@ -79,6 +79,7 @@ footer{padding:26px 22px 110px;text-align:center;color:#5c6650;font-size:14px}
 .resumen span{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;background:linear-gradient(transparent,rgba(20,26,16,.82));font-weight:600}
 .resumen small{display:block;font-weight:500;opacity:.9}
 @media(max-width:760px){.resumen{grid-template-columns:1fr}.resumen img{height:150px}}
+#cuartos{background:#efe4cf;margin-top:64px;padding:72px 0 40px}
 </style></head><body>
 <header><div class="brand"><small>Casa de Huéspedes</small>Adriana</div>
 <a class="btn btn-line" style="min-height:44px;padding:10px 20px" href="https://wa.me/5214881055822?text=Hola%2C%20quiero%20cotizar%20una%20estancia%20en%20Casa%20de%20Hu%C3%A9spedes%20Adriana" target="_blank" rel="noopener">Reservar</a></header>
@@ -197,10 +198,10 @@ footer{padding:26px 22px 110px;text-align:center;color:#5c6650;font-size:14px}
 <div class="bar"><div><b>Desde $750</b><small>la noche · reserva directa</small></div>
 <a class="btn btn-wa" href="#cotizar">Cotizar</a></div>
 
-<div class="lb" id="lb"><img id="lbi" alt="Foto ampliada">
-<button class="arrow prev" id="lbprev" aria-label="Foto anterior">‹</button>
-<button class="arrow next" id="lbnext" aria-label="Foto siguiente">›</button>
-<button class="close" id="lbclose" aria-label="Cerrar">✕</button></div>
+<div class="lb" id="lb" onclick="if(event.target===this||event.target.id==='lbi')this.classList.remove('open')"><img id="lbi" alt="Foto ampliada">
+<button class="arrow prev" id="lbprev" aria-label="Foto anterior" onclick="event.stopPropagation();step(-1)">‹</button>
+<button class="arrow next" id="lbnext" aria-label="Foto siguiente" onclick="event.stopPropagation();step(1)">›</button>
+<button class="close" id="lbclose" aria-label="Cerrar" onclick="event.stopPropagation();document.getElementById('lb').classList.remove('open')">✕</button></div>
 
 <script>
 const roomPhotos=[

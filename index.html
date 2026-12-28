@@ -149,4 +149,34 @@ document.getElementById('enviar').href='https://wa.me/524881055822?text='+encode
 <style>img{cursor:zoom-in}.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}.lb.open{display:flex}.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;cursor:zoom-out}</style>
 <div class="lb" id="lb"><img alt="Foto ampliada"></div>
 <script>const lb=document.getElementById('lb'),lbi=lb.querySelector('img');document.querySelectorAll('img').forEach(i=>{if(!i.closest('a'))i.addEventListener('click',()=>{lbi.src=i.src;lb.classList.add('open')})});lb.addEventListener('click',()=>lb.classList.remove('open'));document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});</script>
+<style>
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.car img{flex:0 0 100%;scroll-snap-align:start}
+.dots{display:flex;gap:6px;justify-content:center;padding:10px 0 2px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#d8c8ae}
+.dots i.on{background:#b35c1e}
+</style>
+<script>
+const roomPhotos=[['fotos/hab1-cama.svg','fotos/hab1-sala.svg','fotos/hab1-bano.svg','fotos/hab1-regadera.svg'],['fotos/hab2-entrada.svg','fotos/hab2-camas.svg','fotos/hab2-bano.svg'],['fotos/recamara.svg','fotos/camas.svg','fotos/amplia.svg','fotos/bano.svg']];
+let lbList=[],lbIdx=0;
+function openLb(list,idx){lbList=list;lbIdx=idx;lbi.src=list[idx];lb.classList.add('open')}
+document.querySelectorAll('.room').forEach((room,r)=>{
+  const photos=roomPhotos[r]; if(!photos)return;
+  const first=room.querySelector('img');
+  const car=document.createElement('div');car.className='car';
+  photos.forEach((src,i)=>{const im=document.createElement('img');im.src=src;im.alt=first.alt;im.loading='lazy';im.addEventListener('click',()=>openLb(photos,i));car.appendChild(im)});
+  const dots=document.createElement('div');dots.className='dots';
+  photos.forEach((_,i)=>{const d=document.createElement('i');if(i===0)d.className='on';dots.appendChild(d)});
+  first.replaceWith(car);car.after(dots);
+  car.addEventListener('scroll',()=>{const i=Math.round(car.scrollLeft/car.clientWidth);dots.querySelectorAll('i').forEach((d,j)=>d.className=j===i?'on':'')});
+});
+// swipe + flechas en la foto ampliada
+let tx=null;
+lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{if(tx===null||lbList.length<2)return;const dx=e.changedTouches[0].clientX-tx;tx=null;
+  if(Math.abs(dx)>40){lbIdx=(lbIdx+(dx<0?1:-1)+lbList.length)%lbList.length;lbi.src=lbList[lbIdx];}}, {passive:true});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open')||lbList.length<2)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){lbIdx=(lbIdx+(e.key==='ArrowRight'?1:-1)+lbList.length)%lbList.length;lbi.src=lbList[lbIdx];}});
+</script>
 </body></html>

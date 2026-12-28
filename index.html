@@ -66,10 +66,8 @@ a{color:#b35c1e}
 </header>
 <div class="trust"><span>★ 4.83 en Airbnb · 6 evaluaciones</span><span>Respuesta en menos de 1 hora</span><span>En el centro de Estación Catorce</span><span>Estacionamiento en la acera</span></div>
 <main>
-<section id="cuartos"><h2>Cuartos</h2><p class="sub">Pregunta disponibilidad y precio por noche según tus fechas y número de huéspedes.</p>
+<section id="cuartos"><h2>Servicios</h2><p class="sub">Todo lo que incluye tu estancia en la casa.</p>
 <div class="grid">
-<div class="card"><h3>Recámara grande · $950/noche</h3><p>Para 3 personas, con 2 camas, baño privado, ventilada y segura, con cerradura en la puerta. Es la del anuncio de Airbnb.</p></div>
-<div class="card"><h3>Cuartos pequeños · $750/noche</h3><p>Cuartos más pequeños a menor precio. Pregunta disponibilidad y qué incluye cada uno.</p></div>
 <div class="card"><h3>Baño privado</h3><p>Baño dentro de la habitación, con agua caliente.</p></div>
 <div class="card"><h3>Cocineta</h3><p>Cocineta común con parrilla, minirrefrigerador y mesa de comedor para 4 personas.</p></div>
 <div class="card"><h3>Wifi y área de trabajo</h3><p>Para trabajar o planear tu ruta por Real de Catorce.</p></div>
@@ -202,4 +200,17 @@ const mkLb=(cls,txt,dir)=>{const b=document.createElement('button');b.className=
   b.addEventListener('click',e=>{e.stopPropagation();if(lbList.length<2)return;lbIdx=(lbIdx+dir+lbList.length)%lbList.length;lbi.src=lbList[lbIdx]});lb.appendChild(b)};
 mkLb('prev','‹',-1);mkLb('next','›',1);
 </script>
+<style>
+.hero{padding:130px 24px 110px}
+.hero p.lead{font-size:21px}
+section{margin:80px 0}
+.room img{height:340px}
+.room{box-shadow:0 16px 40px #2a211812;border-radius:26px}
+.room .body{padding:26px}
+.grid{gap:24px}
+section .grid>img{height:380px!important;border-radius:24px!important}
+.card{box-shadow:0 10px 30px #2a21180d;border-radius:22px}
+h2{font-size:clamp(34px,5vw,48px)}
+@media(max-width:720px){.room img{height:300px}section .grid>img{height:320px!important}.hero{padding:100px 20px 84px}}
+</style>
 </body></html>

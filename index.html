@@ -79,8 +79,13 @@ footer{padding:26px 22px 110px;text-align:center;color:#5c6650;font-size:14px}
 .resumen span{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;background:linear-gradient(transparent,rgba(20,26,16,.82));font-weight:600}
 .resumen small{display:block;font-weight:500;opacity:.9}
 @media(max-width:760px){.resumen{grid-template-columns:1fr}.resumen img{height:150px}}
-#cuartos{background:#3a2415;color:#f4ead9;margin-top:64px;padding:72px 0 40px}
+#cuartos{background:#faf5ec;margin-top:64px;padding:72px 0 40px}
 #cuartos .meta,#cuartos .sub{color:#d8c6ab}#cuartos .price small{color:#d8c6ab}#cuartos .room{border-top-color:#5a3d26}
+#cuartos .room{background:#f3e8d2;border-radius:34px;padding:44px;margin:26px 0;border-top:0}
+#cuartos .room:nth-of-type(even){background:#3a2415;color:#f4ead9}
+#cuartos .room:nth-of-type(even) .meta{color:#d8c6ab}
+#cuartos .room:nth-of-type(even) .price small{color:#d8c6ab}
+@media(max-width:760px){#cuartos .room{padding:24px}}
 </style></head><body>
 <header><div class="brand"><small>Casa de Huéspedes</small>Adriana</div>
 <a class="btn btn-line" style="min-height:44px;padding:10px 20px" href="https://wa.me/5214881055822?text=Hola%2C%20quiero%20cotizar%20una%20estancia%20en%20Casa%20de%20Hu%C3%A9spedes%20Adriana" target="_blank" rel="noopener">Reservar</a></header>
